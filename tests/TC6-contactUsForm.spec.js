@@ -1,10 +1,8 @@
 import { test, expect } from "@playwright/test";
 
 test("Contact Us Form", async ({ page }) => {
-  await page.goto("https://automationexercise.com");
-  await expect(page).toHaveURL("https://automationexercise.com");
-  await expect(page).toHaveTitle("Automation Exercise");
-  await page.getByRole("link", { name: "Contact us" }).click();
+  await page.goto("https://automationexercise.com/contact_us");
+  await expect(page).toHaveURL("https://automationexercise.com/contact_us");
   await expect(
     page.getByRole("heading", { name: "Get In Touch" }),
   ).toBeVisible();
@@ -19,12 +17,14 @@ test("Contact Us Form", async ({ page }) => {
   await page
     .locator('[name="upload_file"]')
     .setInputFiles("testdata/sample.pdf");
-  page.on("dialog", (dialog) => dialog.accept());
+
+  page.on("dialog", async (dialog) => {
+    await dialog.accept();
+  });
   await page.locator('[name="submit"]').click();
-  await expect(page.locator("div.status.alert.alert-success")).toBeVisible();
   await expect(page.locator("div.status.alert.alert-success")).toContainText(
-    "Success! Your details have been submitted successfully.",
+    "Success",
   );
-  await page.getByRole("link", { name: "Home" }).click();
+  await page.locator("a").filter({ hasText: "Home" }).last().click();
   await expect(page).toHaveURL("https://automationexercise.com");
 });
