@@ -1,58 +1,42 @@
 import { test, expect } from "@playwright/test";
+import { HomePage } from "../pages/HomePage";
+import { AuthPage } from "../pages/AuthPage";
 
 test("Register User", async ({ page }) => {
-  await page.goto("https://automationexercise.com");
-  await expect(page).toHaveURL("https://automationexercise.com");
-  await expect(page).toHaveTitle("Automation Exercise");
-  await page.getByRole("link", { name: "Signup / Login" }).click();
-  await expect(
-    page.getByRole("heading", { name: "New User Signup!" }),
-  ).toBeVisible();
-  await page.getByRole("textbox", { name: "Name" }).fill("Sajid Bashir");
-  await page
-    .locator("input[data-qa='signup-email']")
-    .fill("sajidtuxy3ti2@gmail.com");
-  await page.getByRole("button", { name: "Signup" }).click();
-  await page.getByRole("radio", { name: "Mr." }).check();
+  const homePage = new HomePage(page);
+  const authPage = new AuthPage(page);
 
-  await page
-    .getByRole("textbox", { name: "Name *", exact: true })
-    .fill("Sajid Bashir");
-  await page.getByRole("textbox", { name: "Password *" }).fill("Test#123");
-  await page.locator("#days").selectOption("10");
-  await page.locator("#months").selectOption("1");
-  await page.locator("#years").selectOption("1996");
-  await page
-    .getByRole("checkbox", { name: "Sign up for our newsletter!" })
-    .check();
-  await page
-    .getByRole("checkbox", {
-      name: "Receive special offers from our partners!",
-    })
-    .check();
-  await page.getByRole("textbox", { name: "First name *" }).fill("Sajid");
-  await page.getByRole("textbox", { name: "Last name *" }).fill("Bashir");
-  await page.getByLabel("Company", { exact: true }).fill("Automation Exercise");
-  await page.locator("#address1").fill("Johar Town");
-  await page.getByRole("textbox", { name: "Address 2" }).fill("Lahore");
-  await page.locator("#country").selectOption("United States");
-  await page.getByRole("textbox", { name: "State *" }).fill("New York");
-  await page.getByRole("textbox", { name: "City *" }).fill("New York");
-  await page.locator("#zipcode").fill("10001");
-  await page
-    .getByRole("textbox", { name: "Mobile Number *" })
-    .fill("1234567890");
-  await page.getByRole("button", { name: "Create Account" }).click();
-  await expect(page.getByText("Account Created!")).toBeVisible();
-  await page.getByRole("link", { name: "Continue" }).click();
+  await homePage.open();
+  await homePage.goToSignupLogin();
+  await authPage.expectSignupFormVisible();
+  await authPage.signup("Sajid Bashir", "sajidtuxy3ti2@gmail.com");
+  await authPage.fillAccountInformation({
+    title: "Mr.",
+    name: "Sajid Bashir",
+    password: "Test#123",
+    day: "10",
+    month: "1",
+    year: "1996",
+    newsletter: true,
+    specialOffers: true,
+    firstName: "Sajid",
+    lastName: "Bashir",
+    company: "Automation Exercise",
+    address1: "Johar Town",
+    address2: "Lahore",
+    country: "United States",
+    state: "New York",
+    city: "New York",
+    zipcode: "10001",
+    mobileNumber: "1234567890",
+  });
+  await authPage.createAccount();
+  await authPage.expectAccountCreated();
+  await homePage.clickContinue();
   await expect(page).toHaveURL("https://automationexercise.com");
-  await expect(
-    page.getByText("Logged in as Sajid Bashir", { exact: true }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("link", { name: "Delete Account" }),
-  ).toBeVisible();
-  await page.getByRole("link", { name: "Delete Account" }).click();
-  await expect(page.getByText("Account Deleted!")).toBeVisible();
-  await page.getByRole("link", { name: "Continue" }).click();
+  await homePage.expectLoggedInAs("Sajid Bashir");
+  await homePage.expectDeleteAccountVisible();
+  await homePage.deleteAccount();
+  await authPage.expectAccountDeleted();
+  await homePage.clickContinue();
 });

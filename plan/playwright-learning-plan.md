@@ -17,23 +17,23 @@ To move repeated locators and actions out of test files and make tests easier to
 
 ### Files/Folders
 
-- [ ] Create `pages/`
-- [ ] Create simple page files for repeated flows
-- [ ] Update related files in `tests/`
+- [x] Create `pages/`
+- [x] Create simple page files for repeated flows
+- [x] Update related files in `tests/`
 
 ### Steps
 
-- [ ] Find repeated locators and actions in test files
-- [ ] Move them into simple page classes
-- [ ] Keep test files short and readable
-- [ ] Start with the most repeated pages first
-- [ ] Do not add fixtures, utils, or advanced patterns yet
+- [x] Find repeated locators and actions in test files
+- [x] Move them into simple page classes
+- [x] Keep test files short and readable
+- [x] Start with the most repeated pages first
+- [x] Do not add fixtures, utils, or advanced patterns yet
 
 ### Expected Structure
 
-- [ ] `tests/`
-- [ ] `pages/`
-- [ ] `playwright.config.js`
+- [x] `tests/`
+- [x] `pages/`
+- [x] `playwright.config.js`
 
 ---
 
