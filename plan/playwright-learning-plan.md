@@ -74,23 +74,23 @@ To keep test data separate from test logic.
 
 ### Files/Folders
 
-- [ ] Create `test-data/`
-- [ ] Create simple data files
-- [ ] Update test files to use external data
-- [ ] Do this only where required
+- [x] Create `test-data/`
+- [x] Create simple data files
+- [x] Update test files to use external data
+- [x] Do this only where required
 
 ### Steps
 
-- [ ] Move reusable test data out of test files
-- [ ] Store data in JSON or simple JS objects
-- [ ] Replace hardcoded values in tests
-- [ ] Keep data files simple and easy to read
+- [x] Move reusable test data out of test files
+- [x] Store data in JSON or simple JS objects
+- [x] Replace hardcoded values in tests
+- [x] Keep data files simple and easy to read
 
 ### Expected Structure
 
-- [ ] `tests/`
-- [ ] `pages/`
-- [ ] `test-data/`
+- [x] `tests/`
+- [x] `pages/`
+- [x] `test-data/`
 
 ---
 

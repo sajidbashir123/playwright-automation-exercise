@@ -16,7 +16,7 @@ test("Contact Us Form", async ({ page }) => {
     .fill("This is a test message for the contact us form.");
   await page
     .locator('[name="upload_file"]')
-    .setInputFiles("testdata/sample.pdf");
+    .setInputFiles("assets/sample.pdf");
 
   page.on("dialog", async (dialog) => {
     await dialog.accept();

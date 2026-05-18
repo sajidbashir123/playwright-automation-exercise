@@ -1,38 +1,21 @@
 import { test, expect } from "@playwright/test";
 import { HomePage } from "../pages/HomePage";
 import { AuthPage } from "../pages/AuthPage";
+import { signupUsers } from "../test-data/authData";
 
 test("Register User", async ({ page }) => {
   const homePage = new HomePage(page);
   const authPage = new AuthPage(page);
+  const newUser = signupUsers.newUser;
 
   await homePage.openSignupLoginPage();
-  await authPage.signupUser("Sajid Bashir", "sajidtuxy3ti2@gmail.com");
-  await authPage.fillAccountInformation({
-    title: "Mr.",
-    name: "Sajid Bashir",
-    password: "Test#123",
-    day: "10",
-    month: "1",
-    year: "1996",
-    newsletter: true,
-    specialOffers: true,
-    firstName: "Sajid",
-    lastName: "Bashir",
-    company: "Automation Exercise",
-    address1: "Johar Town",
-    address2: "Lahore",
-    country: "United States",
-    state: "New York",
-    city: "New York",
-    zipcode: "10001",
-    mobileNumber: "1234567890",
-  });
+  await authPage.signupUser(newUser.name, newUser.email);
+  await authPage.fillAccountInformation(newUser.accountDetails);
   await authPage.createAccount();
   await authPage.expectAccountCreated();
   await homePage.clickContinue();
   await expect(page).toHaveURL("https://automationexercise.com");
-  await homePage.expectLoggedInAs("Sajid Bashir");
+  await homePage.expectLoggedInAs(newUser.name);
   await homePage.expectDeleteAccountVisible();
   await homePage.deleteAccount();
   await authPage.expectAccountDeleted();
