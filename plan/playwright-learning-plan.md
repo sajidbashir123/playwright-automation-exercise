@@ -106,24 +106,24 @@ To keep small common helper logic in one place.
 
 ### Files/Folders
 
-- [ ] Create `utils/`
-- [ ] Create only needed helper files
-- [ ] Update tests or pages where needed
-- [ ] keep utils folder beginner-friendly for better understanding
+- [x] Create `utils/`
+- [x] Create only needed helper files
+- [x] Update tests or pages where needed
+- [x] keep utils folder beginner-friendly for better understanding
 
 ### Steps
 
-- [ ] Add only genuinely reusable helpers
-- [ ] Create simple helpers like random email generator
-- [ ] Keep helper functions small and clear
-- [ ] Do not create unnecessary utility files
+- [x] Add only genuinely reusable helpers
+- [x] Create simple helpers like random email generator
+- [x] Keep helper functions small and clear
+- [x] Do not create unnecessary utility files
 
 ### Expected Structure
 
-- [ ] `tests/`
-- [ ] `pages/`
-- [ ] `test-data/`
-- [ ] `utils/`
+- [x] `tests/`
+- [x] `pages/`
+- [x] `test-data/`
+- [x] `utils/`
 
 ---
 
