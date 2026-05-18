@@ -18,6 +18,11 @@ export class HomePage {
     await this.signupLoginLink.click();
   }
 
+  async openSignupLoginPage() {
+    await this.open();
+    await this.goToSignupLogin();
+  }
+
   async clickContinue() {
     await this.page.getByRole("link", { name: "Continue" }).click();
   }

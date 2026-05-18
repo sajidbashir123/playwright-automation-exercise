@@ -6,10 +6,8 @@ test("Register User", async ({ page }) => {
   const homePage = new HomePage(page);
   const authPage = new AuthPage(page);
 
-  await homePage.open();
-  await homePage.goToSignupLogin();
-  await authPage.expectSignupFormVisible();
-  await authPage.signup("Sajid Bashir", "sajidtuxy3ti2@gmail.com");
+  await homePage.openSignupLoginPage();
+  await authPage.signupUser("Sajid Bashir", "sajidtuxy3ti2@gmail.com");
   await authPage.fillAccountInformation({
     title: "Mr.",
     name: "Sajid Bashir",

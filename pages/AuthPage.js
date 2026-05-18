@@ -23,13 +23,15 @@ export class AuthPage {
     await expect(this.signupHeading).toBeVisible();
   }
 
-  async signup(name, email) {
+  async signupUser(name, email) {
+    await this.expectSignupFormVisible();
     await this.signupNameInput.fill(name);
     await this.signupEmailInput.fill(email);
     await this.page.getByRole("button", { name: "Signup" }).click();
   }
 
-  async login(email, password) {
+  async loginUser(email, password) {
+    await this.expectLoginFormVisible();
     await this.loginEmailInput.fill(email);
     await this.loginPasswordInput.fill(password);
     await this.page.getByRole("button", { name: "login" }).click();

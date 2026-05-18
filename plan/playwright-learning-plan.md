@@ -49,16 +49,16 @@ To reduce repeated code and make methods easier to understand.
 
 ### Files/Folders
 
-- [ ] Update files inside `pages/`
-- [ ] Update related test files in `tests/`
+- [x] Update files inside `pages/`
+- [x] Update related test files in `tests/`
 
 ### Steps
 
-- [ ] Identify repeated actions
-- [ ] Convert repeated actions into reusable methods
-- [ ] Improve method naming
-- [ ] Keep methods small and clear
-- [ ] Avoid unnecessary abstraction
+- [x] Identify repeated actions
+- [x] Convert repeated actions into reusable methods
+- [x] Improve method naming
+- [x] Keep methods small and clear
+- [x] Avoid unnecessary abstraction
 
 ---
 

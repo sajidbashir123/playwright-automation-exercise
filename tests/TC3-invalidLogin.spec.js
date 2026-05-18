@@ -6,9 +6,7 @@ test("Invalid Login", async ({ page }) => {
   const homePage = new HomePage(page);
   const authPage = new AuthPage(page);
 
-  await homePage.open();
-  await homePage.goToSignupLogin();
-  await authPage.expectLoginFormVisible();
-  await authPage.login("sajid322@gmail.com", "Test#123");
+  await homePage.openSignupLoginPage();
+  await authPage.loginUser("sajid322@gmail.com", "Test#123");
   await authPage.expectInvalidLoginError();
 });

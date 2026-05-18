@@ -6,10 +6,8 @@ test.beforeEach("Valid Login", async ({ page }) => {
   const homePage = new HomePage(page);
   const authPage = new AuthPage(page);
 
-  await homePage.open();
-  await homePage.goToSignupLogin();
-  await authPage.expectLoginFormVisible();
-  await authPage.login("sajidbashir123@gmail.com", "Test#123");
+  await homePage.openSignupLoginPage();
+  await authPage.loginUser("sajidbashir123@gmail.com", "Test#123");
   await homePage.expectLoggedInAs("Sajid Bashir");
 });
 
