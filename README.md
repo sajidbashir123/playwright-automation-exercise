@@ -1,65 +1,115 @@
-## Phase 6 - Add Fixture File
+# Playwright Automation Exercise
 
-## Phase 6 Update
+This repository contains a beginner-friendly Playwright test automation project built on top of [Automation Exercise](https://automationexercise.com/).
 
-### What We Did
+The project was improved step by step through multiple learning phases to make the test suite cleaner, more reusable, and easier to understand.
 
-We added one simple fixture file:
+## Project Overview
 
-- `fixture/baseTest.js`
+This project focuses on:
 
-We used this fixture in:
+- UI test automation with Playwright
+- Page Object Model (POM)
+- reusable page methods
+- external test data
+- simple utility helpers
+- basic custom fixtures
+- clean and readable test structure
 
-- `tests/TC1-registerUser.spec.js`
-- `tests/TC2-validLogin.spec.js`
-- `tests/TC3-invalidLogin.spec.js`
-- `tests/TC4-logoutUser.spec.js`
-- `tests/TC5-registerExistingUser.spec.js`
+## Tech Stack
 
-### Why We Did It
+- JavaScript
+- Playwright
+- Node.js
 
-Before this update, we were creating page objects again and again in many test files:
+## Prerequisites
 
-- `new HomePage(page)`
-- `new AuthPage(page)`
+- Node.js installed
+- npm installed
+- a supported browser installed through Playwright
 
-This was repeated setup.
+## Current Project Structure
 
-So we moved this common setup into one simple fixture file.
+```text
+playwright_automation_exercise/
+|-- fixture/
+|-- pages/
+|-- plan/
+|-- test-data/
+|-- tests/
+|-- utils/
+|-- playwright.config.js
+|-- package.json
+|-- README.md
+```
 
-### What The Fixture Gives Us
+## What Is Included
 
-Now the fixture gives these ready-to-use objects:
+- page object files for reusable UI actions
+- test data separated from test logic
+- utility helpers for common reusable functions
+- a simple custom fixture for shared setup
+- Playwright test cases covering core user flows
 
-- `homePage`
-- `authPage`
+## Test Coverage
 
-So inside tests, we can use them directly.
+The suite currently includes scenarios such as:
 
-### Important Note
+- user registration
+- valid login
+- invalid login
+- logout
+- register with an existing email
+- contact us form
+- verify test cases page
+- verify products and product details
+- search product
+- verify subscription on home page
+- verify subscription in cart page
+- add products in cart
 
-This is a beginner-friendly fixture.
+## Framework Improvements
 
-We did not add advanced fixture logic.
+This project was improved gradually through learning phases. The main improvements include:
 
-We only moved common page object setup into one place.
+- moving repeated code into page objects
+- creating reusable page methods
+- separating test data from test logic
+- adding simple utility helpers
+- improving setup where useful
+- adding a basic fixture for shared setup
 
-### Benefit
+The learning notes for this work are available in `plan/playwright-learning-plan.md`.
 
-This gives us:
+## Installation
 
-- less repeated code
-- cleaner test files
-- easier setup
-- better readability for beginners
+```bash
+npm install
+npx playwright install
+```
 
-### Note
+## Run Tests
 
-This fixture does not do auto login.
+Run all tests:
 
-It only creates:
+```bash
+npx playwright test
+```
 
-- `homePage`
-- `authPage`
+## Best Practices Used
 
-So the test logic still stays easy to understand.
+- tests kept short and readable
+- reusable logic moved to page objects
+- test data separated from tests
+- repeated setup reduced with fixtures
+- beginner-friendly structure without unnecessary complexity
+
+## Notes
+
+- This project is designed as a learning-focused automation framework.
+- The structure is intentionally simple and easy to follow.
+- Advanced enterprise patterns were avoided unless they added clear value.
+
+## Author
+
+Muhammad Sajid Bashir

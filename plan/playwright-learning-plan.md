@@ -151,34 +151,7 @@ To keep setup cleaner without making tests confusing.
 
 ---
 
-## Phase 6 - Basic Professional Cleanup
-
-### Goal
-
-Make the framework cleaner without making it complex.
-
-### Why
-
-To improve readability and structure gradually like a real project.
-
-### Files/Folders
-
-- [ ] Review `tests/`
-- [ ] Review `pages/`
-- [ ] Review `test-data/`
-- [ ] Review `utils/`
-
-### Steps
-
-- [ ] Remove duplicate code
-- [ ] Improve folder organization only if needed
-- [ ] Improve naming and readability
-- [ ] Keep everything beginner-friendly
-- [ ] Do not add enterprise-level architecture
-
----
-
-## Phase 7 - Add Fixture File
+## Phase 6 - Add Fixture File
 
 ### Goal
 
@@ -216,6 +189,6 @@ To avoid repeating the same setup in many test files and keep tests cleaner.
 
 ## Working Rule
 
-- [ ] Complete one phase first
-- [ ] Check all completed items in that phase
-- [ ] Get confirmation before moving to next phase
+- [x] Complete one phase first
+- [x] Check all completed items in that phase
+- [x] Get confirmation before moving to next phase
