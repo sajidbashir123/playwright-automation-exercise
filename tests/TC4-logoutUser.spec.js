@@ -1,11 +1,7 @@
-import { test, expect } from "@playwright/test";
-import { HomePage } from "../pages/HomePage";
-import { AuthPage } from "../pages/AuthPage";
+import { test, expect } from "../fixture/baseTest";
 import { loginUsers } from "../test-data/authData";
 
-test.beforeEach("Login before logout test", async ({ page }) => {
-  const homePage = new HomePage(page);
-  const authPage = new AuthPage(page);
+test.beforeEach("Login before logout test", async ({ homePage, authPage }) => {
   const validUser = loginUsers.validUser;
 
   await homePage.openSignupLoginPage();
@@ -13,9 +9,7 @@ test.beforeEach("Login before logout test", async ({ page }) => {
   await homePage.expectLoggedInAs(validUser.name);
 });
 
-test("Logout User", async ({ page }) => {
-  const homePage = new HomePage(page);
-
+test("Logout User", async ({ page, homePage }) => {
   await homePage.logout();
   await expect(
     page.getByRole("link", { name: "Signup / Login" }),

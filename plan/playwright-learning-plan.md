@@ -190,27 +190,27 @@ To avoid repeating the same setup in many test files and keep tests cleaner.
 
 ### Files/Folders
 
-- [ ] Create `fixture/`
-- [ ] Create a simple fixture file
-- [ ] Update test files only where needed
-- [ ] Keep fixture code beginner-friendly for better understanding
+- [x] Create `fixture/`
+- [x] Create a simple fixture file
+- [x] Update test files only where needed
+- [x] Keep fixture code beginner-friendly for better understanding
 
 ### Steps
 
-- [ ] Understand what fixture means in simple words
-- [ ] Create one basic custom fixture file
-- [ ] Move only common setup into fixture
-- [ ] Keep test files simple and readable
-- [ ] Avoid advanced fixture patterns in the beginning
-- [ ] Use fixtures only where they make the code easier to understand
+- [x] Understand what fixture means in simple words
+- [x] Create one basic custom fixture file
+- [x] Move only common setup into fixture
+- [x] Keep test files simple and readable
+- [x] Avoid advanced fixture patterns in the beginning
+- [x] Use fixtures only where they make the code easier to understand
 
 ### Expected Structure
 
-- [ ] `tests/`
-- [ ] `pages/`
-- [ ] `test-data/`
-- [ ] `utils/`
-- [ ] `fixture/`
+- [x] `tests/`
+- [x] `pages/`
+- [x] `test-data/`
+- [x] `utils/`
+- [x] `fixture/`
 
 ---
 

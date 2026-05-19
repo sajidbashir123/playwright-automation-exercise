@@ -1,11 +1,7 @@
-import { test } from "@playwright/test";
-import { HomePage } from "../pages/HomePage";
-import { AuthPage } from "../pages/AuthPage";
+import { test } from "../fixture/baseTest";
 import { signupUsers } from "../test-data/authData";
 
-test("Valid Login", async ({ page }) => {
-  const homePage = new HomePage(page);
-  const authPage = new AuthPage(page);
+test("Valid Login", async ({ homePage, authPage }) => {
   const existingUser = signupUsers.existingUser;
 
   await homePage.openSignupLoginPage();

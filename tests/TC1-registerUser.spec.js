@@ -1,12 +1,8 @@
-import { test, expect } from "@playwright/test";
-import { HomePage } from "../pages/HomePage";
-import { AuthPage } from "../pages/AuthPage";
+import { test, expect } from "../fixture/baseTest";
 import { signupUsers } from "../test-data/authData";
 import { generateRandomEmail } from "../utils/generateRandomEmail";
 
-test("Register User", async ({ page }) => {
-  const homePage = new HomePage(page);
-  const authPage = new AuthPage(page);
+test("Register User", async ({ page, homePage, authPage }) => {
   const newUser = signupUsers.newUser;
   const randomEmail = generateRandomEmail(newUser.name);
 
