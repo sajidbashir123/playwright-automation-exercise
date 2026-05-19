@@ -1,74 +1,40 @@
-# Utils Update Explanation
+## Phase 5 - Improve Hooks Usage
 
-## Previous Problem
+## Phase 5 Update
 
-The register test was using one fixed email address.
+### What We Did
 
-Because of that:
+We did one small change in:
 
-- the first run could pass
-- the next run could fail
-- the website could say the email already exists
+- `tests/TC4-logoutUser.spec.js`
 
-So the test was not reliable for repeated runs.
+We changed the `beforeEach` hook name to:
 
-## Solution Added
+- `Login before logout test`
 
-We added a small utility file:
+### Why We Did It
 
-- `utils/generateRandomEmail.js`
+The old hook title was not very clear for a beginner.
 
-This utility creates a new random email every time the register test runs.
+The new title is easier to understand because it clearly tells us:
 
-We use that random email in:
+- this is a hook
+- it runs before the logout test
+- its job is to log in first
 
-- `tests/TC1-registerUser.spec.js`
-- on the `signupUser()` step
+### Important Note
 
-## Benefit
+We did not change the hook logic.
 
-This gives us:
+We only improved the hook name so the test is easier to read.
 
-- a fresh email on every run
-- fewer failures caused by duplicate email
-- cleaner test code
-- a simple real example of how `utils/` can help
+### Note:
 
-## What Changed
+Actullay the use of the hook is already there that is enough for understand, currently other there is file where we
+can use the other hook
 
-- Added `utils/generateRandomEmail.js`
-- Updated `tests/TC1-registerUser.spec.js`
-- Replaced the hardcoded email in `signupUser()` with a generated random email
+- `beforeAll`
+- `afterEach`
+- `afterAll`
 
-## Exact Code Change
-
-Before:
-
-```js
-await authPage.signupUser(newUser.name, newUser.email);
-```
-
-After:
-
-```js
-const randomEmail = generateRandomEmail(newUser.name);
-
-await authPage.signupUser(newUser.name, randomEmail);
-```
-
-The only important change is:
-
-- the signup email is now random
-- the account details part stays simple
-
-## Simple Summary
-
-Before:
-
-- fixed email
-- repeated run could fail
-
-Now:
-
-- random email
-- repeated run is safer
+we can use them in the test file where we need them.
