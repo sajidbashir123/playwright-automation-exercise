@@ -139,15 +139,15 @@ To keep setup cleaner without making tests confusing.
 
 ### Files/Folders
 
-- [ ] Update test files where setup is repeated
+- [x] Update test files where setup is repeated
 
 ### Steps
 
-- [ ] Identify repeated setup steps
-- [ ] Use `beforeEach` only where useful
-- [ ] Keep setup readable
-- [ ] Avoid overusing hooks
-- [ ] Understand when hooks help and when they are not needed
+- [x] Identify repeated setup steps
+- [x] Use `beforeEach` only where useful
+- [x] Keep setup readable
+- [x] Avoid overusing hooks
+- [x] Understand when hooks help and when they are not needed
 
 ---
 

@@ -3,7 +3,7 @@ import { HomePage } from "../pages/HomePage";
 import { AuthPage } from "../pages/AuthPage";
 import { loginUsers } from "../test-data/authData";
 
-test.beforeEach("Valid Login", async ({ page }) => {
+test.beforeEach("Login before logout test", async ({ page }) => {
   const homePage = new HomePage(page);
   const authPage = new AuthPage(page);
   const validUser = loginUsers.validUser;
